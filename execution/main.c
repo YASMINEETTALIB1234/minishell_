@@ -6,18 +6,21 @@
 /*   By: yettalib <yettalib@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/27 12:22:38 by yettalib          #+#    #+#             */
-/*   Updated: 2025/08/07 18:06:06 by yettalib         ###   ########.fr       */
+/*   Updated: 2025/08/07 19:32:14 by yettalib         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "execution.h"
 
-static t_redir *new_redir(t_token_type type, char *target)
+static t_redir *new_redir(t_token_type type, char *file)
 {
     t_redir *r = malloc(sizeof(*r));
     r->type = type;
-    r->target = ft_strdup(target);
-    r->target = NULL; 
+    r->file = ft_strdup(file);
+    r->target = NULL;
+    r->ambiguous_flag = 0;
+    if (ft_strcmp(file,"x y") == 0)
+        r->ambiguous_flag = 1;
     r->next = NULL;
     return r;
 }
@@ -36,8 +39,8 @@ static void redir_push(t_redir **lst, t_redir *r)
 static t_cmd *new_cmd(void)
 {
     t_cmd *c = calloc(1, sizeof(*c));
-    c->pipe_in  = -1;
-    c->pipe_out = -1;
+    // c->pipe_in  = -1;
+    // c->pipe_out = -1;
     return c;
 }
 
@@ -88,7 +91,7 @@ static void free_cmds(t_cmd *c)
         while (r)
         {
             t_redir *rn = r->next;
-            free(r->target);
+            free(r->file);
             free(r);
             r = rn;
         }
@@ -133,7 +136,7 @@ static t_cmd *parse_line_with_env(char *line, t_env *env)
         }
         else if (ft_strcmp(tok[i], "<<") == 0 && i + 1 < ntok)
         {
-            t_redir *r = new_redir(TOKEN_HEREDOC, ""); // target will be filled later
+            t_redir *r = new_redir(TOKEN_HEREDOC, ""); // file will be filled later
             r->target = ft_strdup(tok[++i]);
             redir_push(&cur->redirs, r);
             i++;
@@ -186,7 +189,7 @@ int main(int ac, char **av, char **envp)
     (void)av;
     char *line;
     t_env *env = NULL;
-    int exit_status;
+    // int exit_status;
     char		**heredoc;
 
     if (envp && *envp)
@@ -222,7 +225,7 @@ int main(int ac, char **av, char **envp)
     t_redir *redirs = cmds[0].redirs;
     heredoc = herdoc_init(redirs);
     if (cmds)
-        execute_command(cmds, &exit_status, heredoc, &env);
+        execute_command(cmds,  heredoc, &env);
     free_cmds(cmds);
     free(line);
     }

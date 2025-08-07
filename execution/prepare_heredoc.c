@@ -6,7 +6,7 @@
 /*   By: yettalib <yettalib@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 17:08:58 by yettalib          #+#    #+#             */
-/*   Updated: 2025/08/07 18:06:06 by yettalib         ###   ########.fr       */
+/*   Updated: 2025/08/03 15:58:49 by yettalib         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,17 +29,17 @@ int	count_heredocs(t_redir *redir)
 void	process_heredocs_for_command(t_cmd *cmd, char **heredoc, int *index)
 {
 	t_redir	*redir;
-	char	*target;
+	char	*file;
 
 	redir = cmd->redirs;
 	while (redir)
 	{
 		if (redir->type == TOKEN_HEREDOC)
 		{
-			target = handle_heredoc_input(redir, heredoc, *index);
-			if (!target)
+			file = handle_heredoc_input(redir, heredoc, *index);
+			if (!file)
 				return ;
-			redir->target = target;
+			redir->file = file;
 			(*index)++;
 		}
 		redir = redir->next;

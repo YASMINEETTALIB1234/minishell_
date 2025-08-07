@@ -6,7 +6,7 @@
 /*   By: yettalib <yettalib@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/29 18:13:05 by yettalib          #+#    #+#             */
-/*   Updated: 2025/08/07 18:06:06 by yettalib         ###   ########.fr       */
+/*   Updated: 2025/07/29 18:45:32 by yettalib         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ char	*get_new_pwd( char *target, const char *old_pwd)
 		if (!fallback_pwd)
 			return (NULL);
 		perror("cd: error retrieving current directory: \
-		getcwd: cannot access parent directories: No such target or directory\n");
+		getcwd: cannot access parent directories: No such file or directory\n");
 		return (fallback_pwd);
 	}
 	return (new_pwd);
@@ -55,7 +55,7 @@ int	execute_cd(char *target, t_env **env)
 	{
 		perror("cd: ");
 		perror(target);
-		perror(": No such target or directory\n");
+		perror(": No such file or directory\n");
 		return (1);
 	}
 	new_pwd = get_new_pwd(target, old_pwd);

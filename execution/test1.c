@@ -28,7 +28,7 @@ int size_list(t_cmd *head)
     return (i);
 }
 
-void execute_command(t_cmd *cmd_head, int *exit_status, char **herdocs, t_env **env)
+void execute_command(t_cmd *cmd_head, char **herdocs, t_env **env)
 {
     t_cmd *cmd = cmd_head;
     int pipe_fd[2];
@@ -59,7 +59,7 @@ void execute_command(t_cmd *cmd_head, int *exit_status, char **herdocs, t_env **
             printf("before redir redirection %d\n", *(exit_status_get()));
 			exit_status_set(1);
 			printf("after redir redirection %d\n", *(exit_status_get()));
-            write(1, "minishell: No such target or directory\n", 38);
+            write(1, "minishell: No such file or directory\n", 38);
         }
         else if (check_builtin(cmd->args[0]))
         {
@@ -118,7 +118,7 @@ void execute_command(t_cmd *cmd_head, int *exit_status, char **herdocs, t_env **
                 printf("before redir 11 %d\n", *(exit_status_get()));
                 exit_status_set(1);
                 printf("after redir 12 %d\n", *(exit_status_get()));
-                write(1, "minishell: No such target or directory\n", 38);
+                write(1, "minishell: No such file or directory\n", 38);
                 exit(EXIT_FAILURE);
             }
             if (ft_strchr(cmd->args[0], '/'))
@@ -148,7 +148,7 @@ void execute_command(t_cmd *cmd_head, int *exit_status, char **herdocs, t_env **
             {
                 write(2, "minishell: ", 11);
                 write(2, cmd->args[0], ft_strlen(cmd->args[0]));
-                write(2, ": No such target or directory\n", 28);
+                write(2, ": No such file or directory\n", 28);
                 printf("before redir path %d\n", *(exit_status_get()));
                 exit_status_set(127);
                 printf("after redir path %d\n", *(exit_status_get()));
@@ -205,7 +205,7 @@ void execute_command(t_cmd *cmd_head, int *exit_status, char **herdocs, t_env **
     }
     if (input_fd != 0)
         close(input_fd);
-    *exit_status = ft_wait(&last_pid);
+    exit_status_set(ft_wait(&last_pid));
     herdocs_clean(herdocs, heredoc_index);
 }
 

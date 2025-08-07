@@ -6,7 +6,7 @@
 /*   By: yettalib <yettalib@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/27 11:58:42 by yettalib          #+#    #+#             */
-/*   Updated: 2025/08/07 18:06:06 by yettalib         ###   ########.fr       */
+/*   Updated: 2025/08/07 19:18:22 by yettalib         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,8 +69,7 @@ typedef struct s_token
 typedef struct s_redir
 {
 	t_token_type	type;
-	// char			*target;
-	// char			*target;
+	char			*file;
 	char			*target;
 	int				fd;
 	int				ambiguous_flag;
@@ -80,18 +79,17 @@ typedef struct s_redir
 
 typedef struct s_cmd
 {
-	//  char			*line;
+	char			*line;
 	char			**args;
 	t_redir			*redirs;
 	struct s_cmd	*next;
-	int				pipe_in;//remove
-	int				pipe_out;//remove
+	// int				pipe_in;//remove
+	// int				pipe_out;//remove
 	t_env			*env;
 }					t_cmd;
 
 typedef struct global_struct
 {
-	int		last_exit_status;
 	t_env	*env;
 	t_token	*tokens;
 	t_cmd	*cmds;
@@ -132,7 +130,7 @@ void	builtin_env(t_env *env);
 
 //execute commandes
 // void	execute_command(t_cmd *cmd_head, int *exit_status);
-void	execute_command(t_cmd *cmd_head, int *exit_status, char **herdocs, t_env **env);
+void	execute_command(t_cmd *cmd_head,  char **herdocs, t_env **env);
 
 //rederections
 int		ft_wait(pid_t *last_pid);
