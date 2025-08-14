@@ -6,7 +6,7 @@
 /*   By: yettalib <yettalib@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 17:24:03 by yettalib          #+#    #+#             */
-/*   Updated: 2025/08/13 17:25:03 by yettalib         ###   ########.fr       */
+/*   Updated: 2025/08/13 19:26:11 by yettalib         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -250,8 +250,8 @@ char    get_quote_char(int macro);
 
 // Print cmd list just for test
 void print_cmd_list(t_cmd *cmd);
-static int	ft_is_valid_identifier(char *arg);
-static int	ft_parse_export_arg(char *arg, char **key,
+int	ft_parse_export_arg(char *arg, char **key,
 			char **value, int *append);
+int	ft_is_valid_identifier(char *arg);
 
 # endif
